@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "csvhonest"
-version = "0.1.4"
+version = "0.1.5"
 description = "Audit what your CSV loader will silently change before you load it."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Anish Pentyala" }]
+authors = [{ name = "zq9hlt0" }]
 keywords = ["csv", "pandas", "polars", "data-quality", "etl", "data-loss"]
 classifiers = [
     "Development Status :: 3 - Alpha",

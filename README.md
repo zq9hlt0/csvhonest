@@ -9,7 +9,7 @@ A CSV can look right in a text editor and change when pandas reads it. Catch los
 Install the versioned source release (Python 3.9+, Git required):
 
 ```sh
-python -m pip install "git+https://github.com/anishpentyala/csvhonest.git@v0.1.4"
+python -m pip install "git+https://github.com/zq9hlt0/csvhonest.git@v0.1.4"
 ```
 
 Create this **synthetic** sample as `surprises.csv`:
@@ -68,7 +68,7 @@ The pinned Git command above installs source without a manual clone. There is no
 From a source checkout:
 
 ```sh
-git clone https://github.com/anishpentyala/csvhonest.git
+git clone https://github.com/zq9hlt0/csvhonest.git
 cd csvhonest
 python -m pip install .
 csvhonest examples/import-surprises.csv
