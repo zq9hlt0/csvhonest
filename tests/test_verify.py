@@ -61,7 +61,7 @@ def test_verify_polars_drops_leading_zeros(tmp_path):
 
 
 def test_verify_clean_file_no_mutations(tmp_path):
-    path = write_csv(tmp_path, "name\nAnish\nGrace\n")
+    path = write_csv(tmp_path, "name\nAlice\nGrace\n")
     for verify in (verify_with_pandas, verify_with_polars):
         report = verify(scan_file(path), max_rows=1000)
         assert report.total_mutated_rows == 0

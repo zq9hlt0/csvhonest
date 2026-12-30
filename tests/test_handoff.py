@@ -55,7 +55,7 @@ def test_uncapped_column_counts_all_distinct(tmp_path):
 
 
 def test_header_detection_text_header(tmp_path):
-    path = write_csv(tmp_path, "name,city\nAnish,Kirkland\n")
+    path = write_csv(tmp_path, "name,city\nAlice,Portland\n")
     result = scan_file(path)
     assert result.header_auto is True
     assert result.headers == ["name", "city"]

@@ -26,7 +26,7 @@ def codes(result):
 
 # #1 HIGH: --verify text output dropped when the static scan finds nothing
 def test_verify_text_shown_for_clean_file(tmp_path, capsys):
-    path = write_csv(tmp_path, "name,city\nAnish,Kirkland\nGrace,Seattle\n")
+    path = write_csv(tmp_path, "name,city\nAlice,Portland\nGrace,Seattle\n")
     assert main([path, "--verify", "both"]) == 0
     out = capsys.readouterr().out
     assert "Verified with pandas" in out
@@ -124,7 +124,7 @@ def test_overflow_still_fired_for_numeric_column(tmp_path):
 
 # #7 MEDIUM: invalid UTF-8 past the 64KB detection sample must not crash
 def test_invalid_bytes_past_sample_do_not_crash(tmp_path):
-    good = "name,city\n" + ("Anish,Kirkland\n" * 5000)  # > 64KB of clean UTF-8
+    good = "name,city\n" + ("Alice,Portland\n" * 5000)  # > 64KB of clean UTF-8
     raw = good.encode("utf-8") + "café\n".encode("cp1252")
     path = tmp_path / "mixed.csv"
     path.write_bytes(raw)

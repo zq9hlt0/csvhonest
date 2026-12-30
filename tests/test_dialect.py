@@ -9,13 +9,13 @@ def test_utf8_plain():
 
 
 def test_utf8_bom():
-    info = detect_encoding(b"\xef\xbb\xbfname\nAnish\n")
+    info = detect_encoding(b"\xef\xbb\xbfname\nAlice\n")
     assert info.encoding == "utf-8-sig"
     assert info.bom
 
 
 def test_cp1252_fallback():
-    raw = "name,city\nAnish,Zürich — café\n".encode("cp1252")
+    raw = "name,city\nAlice,Zürich — café\n".encode("cp1252")
     info = detect_encoding(raw)
     assert info.fell_back
     assert info.encoding == "cp1252"

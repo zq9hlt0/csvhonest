@@ -49,7 +49,7 @@ def test_scan_max_rows_truncates(tmp_path):
 
 
 def test_clean_file_reports_nothing(tmp_path):
-    path = write_csv(tmp_path, "name,city\nAnish,Kirkland\nGrace,Seattle\n")
+    path = write_csv(tmp_path, "name,city\nAlice,Portland\nGrace,Seattle\n")
     result = scan_file(path)
     assert result.findings == []
     assert result.highest_severity() is None
@@ -109,7 +109,7 @@ def test_headerless_file_auto_detected(tmp_path):
 
 
 def test_header_forced_off(tmp_path):
-    path = write_csv(tmp_path, "name,city\nAnish,Kirkland\n")
+    path = write_csv(tmp_path, "name,city\nAlice,Portland\n")
     result = scan_file(path, has_header=False)
     assert result.row_count == 2
 
