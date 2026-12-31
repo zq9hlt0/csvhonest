@@ -151,7 +151,7 @@ reader in a temporary in-memory database. DuckDB is optional and is imported
 only when selected. `--verify both` still means pandas plus Polars. Static-risk
 profiles remain pandas and Polars; this release adds no DuckDB static profile.
 
-Tested DuckDB versions: **1.3.2, 1.4.4, and 1.5.6**. Other versions are unverified;
+Tested DuckDB versions: **1.3.2, 1.4.4, 1.5.6 and 2.0.1**. Other versions are unverified;
 this is not a minimum-version or all-versions compatibility claim. Synthetic
 late-sample tests cover decimal rounding, lost zeros, small values becoming
 zero, and timestamps becoming dates. These are reproduction tests, not user

@@ -31,7 +31,8 @@ def verify_with_duckdb(result, max_rows):
             shutil.copyfile(result.path, path)
             with duckdb.connect(':memory:') as connection:
                 cursor = connection.execute('SELECT * FROM sniff_csv(?)', [path])
-                options = dict(zip([c[0] for c in cursor.description], cursor.fetchone()))
+                # read the result to its end: DuckDB 2 refuses the next query otherwise
+                options = dict(zip([c[0] for c in cursor.description], cursor.fetchall()[0]))
                 quote = options['Quote']
                 escape = options['Escape']
                 if (
