@@ -17,7 +17,6 @@ from typing import Deque, Dict, List, Optional, Tuple
 from .dialect import (
     DialectInfo,
     EncodingInfo,
-    decode,
     detect_dialect,
     detect_encoding,
     sniff_has_header,
@@ -223,12 +222,13 @@ def scan_file(
     # file; memory stays bounded by the distinct-value cap, not file size.
     with open(path, "rb") as fh:
         sample = fh.read(_SAMPLE_BYTES)
+        partial = bool(fh.read(1))
 
     if encoding:
         enc = EncodingInfo(encoding, bom=False, fell_back=False, decode_errors=0)
     else:
-        enc = detect_encoding(sample)
-    dialect = detect_dialect(decode(sample, enc))
+        enc = detect_encoding(sample, partial=partial)
+    dialect = detect_dialect(sample.decode(enc.encoding, errors="replace"))
     if delimiter is not None:
         dialect = DialectInfo(delimiter=delimiter, quotechar='"', sniffer_agreed=True)
 

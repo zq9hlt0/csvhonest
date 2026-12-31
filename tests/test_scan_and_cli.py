@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from conftest import write_csv
 
 from csvhonest.cli import main
@@ -126,3 +128,24 @@ def test_text_report_mentions_fixes(tmp_path):
     assert "LEADING_ZERO_LOSS" in text
     assert "pd.read_csv" in text
     assert "pl.read_csv" in text
+
+
+@pytest.mark.parametrize("bom", [b"", b"\xef\xbb\xbf"])
+@pytest.mark.parametrize("char", ["é", "€", "𝄞"])
+def test_utf8_character_across_the_sample_boundary_stays_utf8(tmp_path, bom, char):
+    # Every way the character can straddle the end of the 64 KiB sample.
+    for cut in range(1, len(char.encode("utf-8"))):
+        head = bom + b"a,b\n"
+        filler = b"x" * (65536 - len(head) - cut - 2)
+        path = tmp_path / "data.csv"
+        path.write_bytes(head + filler + b",1" + (char + ",2\n").encode("utf-8"))
+        assert path.read_bytes()[65536 - cut:][:4].startswith(char.encode("utf-8")[:cut])
+        result = scan_file(str(path))
+        assert result.encoding.encoding == ("utf-8-sig" if bom else "utf-8")
+        assert result.decode_errors == 0
+
+
+def test_a_cut_character_at_the_end_of_a_whole_file_is_still_invalid(tmp_path):
+    path = tmp_path / "data.csv"
+    path.write_bytes(b"a,b\n1,\xc3")
+    assert scan_file(str(path)).encoding.encoding == "cp1252"

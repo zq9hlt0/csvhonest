@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import codecs
 import csv
 import io
 from dataclasses import dataclass
@@ -16,7 +17,16 @@ class EncodingInfo:
     decode_errors: int  # bytes that did not decode cleanly under `encoding`
 
 
-def detect_encoding(raw: bytes) -> EncodingInfo:
+def _check_utf8(data: bytes, partial: bool) -> None:
+    """Raise UnicodeDecodeError unless data is UTF-8.
+
+    With partial, data is the start of a longer file, so a character cut in
+    two by the end of the sample is not an error.
+    """
+    codecs.getincrementaldecoder("utf-8")().decode(data, final=not partial)
+
+
+def detect_encoding(raw: bytes, partial: bool = False) -> EncodingInfo:
     """Pick an encoding for raw bytes, preferring exact UTF-8.
 
     Falls back to cp1252 (the common Windows/Excel export encoding) when
@@ -28,13 +38,13 @@ def detect_encoding(raw: bytes) -> EncodingInfo:
         bom = True
         data = raw[3:]
         try:
-            data.decode("utf-8", errors="strict")
+            _check_utf8(data, partial)
             return EncodingInfo("utf-8-sig", bom=True, fell_back=False, decode_errors=0)
         except UnicodeDecodeError:
             pass
     else:
         try:
-            data.decode("utf-8", errors="strict")
+            _check_utf8(data, partial)
             return EncodingInfo("utf-8", bom=False, fell_back=False, decode_errors=0)
         except UnicodeDecodeError:
             pass
