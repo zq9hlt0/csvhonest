@@ -6,10 +6,10 @@ A CSV can look right in a text editor and change when pandas reads it. Catch los
 
 ## Try it in 60 seconds
 
-Install the versioned source release (Python 3.9+, Git required):
+Install the release from [PyPI](https://pypi.org/project/csvhonest/0.1.5/) (Python 3.9+):
 
 ```sh
-python -m pip install "git+https://github.com/zq9hlt0/csvhonest.git@v0.1.4"
+python -m pip install "csvhonest==0.1.5"
 ```
 
 Create this **synthetic** sample as `surprises.csv`:
@@ -63,9 +63,9 @@ That is appropriate here because ZIP codes, country codes and customer IDs are t
 
 ## Install options
 
-The pinned Git command above installs source without a manual clone. There is no PyPI release under the name `csvhonest`.
-
-From a source checkout:
+PyPI 0.1.5 is older than this repository. It can report a UTF-8 file as cp1252
+when its encoding sample cuts a character in half, and its `--verify duckdb`
+fails on DuckDB 2. For the current code, install from a source checkout:
 
 ```sh
 git clone https://github.com/zq9hlt0/csvhonest.git
@@ -151,7 +151,8 @@ reader in a temporary in-memory database. DuckDB is optional and is imported
 only when selected. `--verify both` still means pandas plus Polars. Static-risk
 profiles remain pandas and Polars; this release adds no DuckDB static profile.
 
-Tested DuckDB versions: **1.3.2, 1.4.4, 1.5.6 and 2.0.1**. Other versions are unverified;
+Tested DuckDB versions: **1.3.2, 1.4.4, 1.5.6 and 2.0.1** (2.0.1 needs the
+source checkout, not PyPI 0.1.5). Other versions are unverified;
 this is not a minimum-version or all-versions compatibility claim. Synthetic
 late-sample tests cover decimal rounding, lost zeros, small values becoming
 zero, and timestamps becoming dates. These are reproduction tests, not user
